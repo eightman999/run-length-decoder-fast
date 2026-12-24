@@ -1,3 +1,7 @@
+# Approach: read the only file in the input directory as bytes and strip one
+# trailing LF. Split the line on digit runs with re.split so letter segments and
+# counts alternate, then multiply each letter byte-run by its count. Join the
+# parts, append one LF, and write the result to a .out file.
 import os, re
 def main():
     idir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
