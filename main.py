@@ -2,6 +2,7 @@
 # trailing LF. Split the line on digit runs with re.split so letter segments and
 # counts alternate, then multiply each letter byte-run by its count. Join the
 # parts, append one LF, and write the result to a .out file.
+# Splitting at digit runs keeps parsing in C-speed regex code and avoids a Python-level character loop.
 import os, re
 def main():
     idir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
