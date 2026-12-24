@@ -5,10 +5,12 @@ import re
 def decode(data):
     if data.endswith(b"\n"):
         data = data[:-1]
-    toks = re.split(rb"(\d+)", data)
-    return b"".join(
-        toks[i] * int(toks[i + 1]) for i in range(0, len(toks) - 1, 2)
-    )
+    result = bytearray()
+    start = 0
+    for match in re.finditer(rb"\d+", data):
+        result += data[start:match.start()] * int(match.group())
+        start = match.end()
+    return bytes(result)
 
 
 def main():
